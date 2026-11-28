@@ -22,7 +22,7 @@ export default function EducationPage() {
               {isMounted && (
                 <Image
                   src="/images/screens2.png"
-                  alt="Computer Screen"
+                  alt="Student working on robotics code across multiple computer screens"
                   className="rounded-lg"
                   fill
                   style={{ objectFit: "cover" }}

@@ -10,7 +10,7 @@ export default function SpacePage() {
             <div className="relative w-full h-64 md:h-80 mb-6">
               <img
                 src="/images/outerspace2.png"
-                alt="Outer Space"
+                alt="Starfield and galaxy above glowing circuit-like lines"
                 className="w-full h-full object-cover rounded-lg"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/90 to-transparent"></div>

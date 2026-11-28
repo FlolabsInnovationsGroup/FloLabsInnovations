@@ -11,7 +11,7 @@ export default function HealthcarePage() {
                             {/* Background Image */}
                             <img 
                                 src="/images/brainwaves3.png" 
-                                alt="Healthcare Innovation" 
+                                alt="Glowing digital brain on a blue network background" 
                                 className="w-full h-full object-cover rounded-lg"
                             />
 

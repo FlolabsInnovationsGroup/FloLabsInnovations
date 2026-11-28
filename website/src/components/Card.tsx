@@ -35,7 +35,7 @@ export default function Card({
         {isMounted && (
           <Image
             src={imageError ? "/images/default-placeholder.png" : image}
-            alt={title}
+            alt=""
             width={400}
             height={300}
             className="w-full h-48 md:h-56 object-cover transition-transform duration-300 ease-in-out hover:scale-110"

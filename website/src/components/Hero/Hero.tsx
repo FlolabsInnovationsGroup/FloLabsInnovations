@@ -20,17 +20,16 @@ export default function Hero() {
   }, []);
 
   return (
-    <header
+    <section
       className={`relative bg-header-bg bg-cover bg-center text-white h-screen flex flex-col justify-center items-center ${poppins.variable}`}
-      aria-label="FloLabs Innovations Group Hero Section">
+      aria-label="Introduction">
       {/* Content Wrapper */}
       <div className="text-center">
         {/* Title */}
         <h1
           className={`text-6xl md:text-8xl font-bold tracking-tight mb-6 drop-shadow-xl ${
             isMounted ? "animate-fadeIn" : "opacity-0"
-          }`}
-          aria-label="Flo Labs Research and Development">
+          }`}>
           FloLabs Innovations Group
         </h1>
 
@@ -38,8 +37,7 @@ export default function Hero() {
         <p
           className={`text-xl md:text-3xl max-w-3xl leading-relaxed drop-shadow-lg ${
             isMounted ? "animate-fadeInDelay" : "opacity-0"
-          }`}
-          aria-label="An AI and Robotics Research and Development Collective">
+          }`}>
           An AI and Robotics Research & Development Collective
         </p>
       </div>
@@ -54,6 +52,6 @@ export default function Hero() {
           </button>
         </Link>
       )}
-    </header>
+    </section>
   );
 }

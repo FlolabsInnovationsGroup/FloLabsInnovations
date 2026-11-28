@@ -1,30 +1,25 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "../lib/seo";
 
-const SITE_URL = "https://www.flolabsinnovations.com";
-
-const routes: Array<{
-  path: string;
-  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-  priority: number;
-}> = [
-  { path: "", changeFrequency: "weekly", priority: 1 },
-  { path: "/ai-robotics", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/ai-travel", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/animal-vocalization", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/caipo", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/education", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/healthcare", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/moodchanger-pets", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/moodchanger-people", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/space", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/travel", changeFrequency: "monthly", priority: 0.8 },
+// Keep this list in sync with the route folders under src/app.
+// Update a route's lastModified when that page's content changes.
+const routes: Array<{ path: string; lastModified: string }> = [
+  { path: "/", lastModified: "2026-09-26" },
+  { path: "/ai-robotics", lastModified: "2026-09-26" },
+  { path: "/ai-travel", lastModified: "2026-09-26" },
+  { path: "/animal-vocalization", lastModified: "2026-09-26" },
+  { path: "/caipo", lastModified: "2026-09-26" },
+  { path: "/education", lastModified: "2026-09-26" },
+  { path: "/healthcare", lastModified: "2026-09-26" },
+  { path: "/moodchanger-pets", lastModified: "2026-09-26" },
+  { path: "/moodchanger-people", lastModified: "2026-09-26" },
+  { path: "/space", lastModified: "2026-09-26" },
+  { path: "/travel", lastModified: "2026-09-26" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(({ path, changeFrequency, priority }) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: new Date(),
-    changeFrequency,
-    priority,
+  return routes.map(({ path, lastModified }) => ({
+    url: path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`,
+    lastModified,
   }));
 }

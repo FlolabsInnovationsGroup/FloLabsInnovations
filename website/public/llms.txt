@@ -1,0 +1,34 @@
+# FloLabs Innovations Group
+
+> An AI and Robotics Research & Development Collective. FloLabs Innovations Group researches and builds AI and robotics technologies for education, healthcare, travel and space.
+
+Website: https://www.flolabsinnovations.com/
+
+## Our focus
+
+- [Education](https://www.flolabsinnovations.com/education): An experiential platform for AI, robotics and entrepreneurship that gives learners hands-on experience and career growth.
+- [Healthcare](https://www.flolabsinnovations.com/healthcare): How AI-powered systems, wearable technology and intelligent automation can make healthcare more personalized, data-driven and accessible.
+- [Travel](https://www.flolabsinnovations.com/travel): AI-driven solutions that simplify trip planning, adapt to changing conditions and tailor travel to the individual.
+- [Space](https://www.flolabsinnovations.com/space): Space as the next frontier in innovation, driven by AI, robotics and entrepreneurship.
+
+## Technologies
+
+- [CAIPO](https://www.flolabsinnovations.com/caipo): Optimizing health and performance for personal and organizational growth.
+- [MoodChanger for People](https://www.flolabsinnovations.com/moodchanger-people): An app that combines AI and wearable technology to support mood, health and productivity.
+- [MoodChanger for Pets](https://www.flolabsinnovations.com/moodchanger-pets): AI and smart devices that support pet wellness and the human-pet bond.
+- [AI Travel on Earth and Beyond](https://www.flolabsinnovations.com/ai-travel): How conversational AI is changing the way we plan, book and experience travel.
+- [Animal Vocalization](https://www.flolabsinnovations.com/animal-vocalization): Research into decoding how cats and dogs communicate.
+- [AI and Robotics](https://www.flolabsinnovations.com/ai-robotics): Intelligent automation, cobots and human-robot interaction across healthcare, manufacturing and mobility.
+
+## Ventures
+
+- [Travel AI](https://www.flomadtravel.com/): Conversational AI for personalized trip planning.
+- [Advanced AI & Robotics Education](https://flomad.international/): Empowering learners through experiential learning.
+- [Chief AI Productivity Officer (CAIPO)](https://www.caipo.ai/): Optimizing lifestyles through AI-driven IoT technologies.
+- [RoboCollective](https://www.robocollective.ai/): Your very own robot dealership franchise.
+- [Internships](https://flolabs.international): Internship program.
+
+## Contact
+
+- Email: info@flolabsrd.com
+- LinkedIn: https://www.linkedin.com/company/flomad-labs-r-d/

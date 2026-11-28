@@ -27,10 +27,10 @@ export default function MainLayout({ children }: Readonly<{ children: React.Reac
       )}
 
       {/* Page-Specific Content */}
-      <main className="flex-grow container mx-auto px-6">{children}</main>
+      <div className="flex-grow container mx-auto px-6">{children}</div>
 
       {/* Footer */}
-      <footer>
+      <div>
         <div className="container mx-auto flex justify-between items-center px-6">
           {/* Scroll to Top Icon */}
           {isMounted && (
@@ -43,7 +43,7 @@ export default function MainLayout({ children }: Readonly<{ children: React.Reac
             </button>
           )}
         </div>
-      </footer>
+      </div>
     </div>
   );
 }

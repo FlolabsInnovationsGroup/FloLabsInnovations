@@ -22,7 +22,7 @@ export default function CaipoPage() {
                             {isMounted && (
                                 <Image 
                                     src="/images/soundwaves.png"  
-                                    alt="CAIPO AI Productivity"
+                                    alt="Abstract white sound waves on a black background"
                                     className="rounded-lg"
                                     fill
                                     style={{ objectFit: 'cover' }}

@@ -11,7 +11,7 @@ export default function TravelPage() {
   {/* Background Image */}
   <img 
     src="/images/travelbanner.png"  /* Change src for each page */
-    alt="Banner Image" 
+    alt="Leather travel bag, vintage camera and world map on a desk" 
     className="w-full h-full object-cover rounded-lg"
   />
 

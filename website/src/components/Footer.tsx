@@ -9,7 +9,7 @@ export default function Footer() {
           
           {/* Follow Us Section */}
           <div className="text-center md:text-left">
-            <h3 className="text-lg font-semibold mb-4">Follow us</h3>
+            <h2 className="text-lg font-semibold mb-4">Follow us</h2>
             <div className="flex justify-center md:justify-start space-x-6">
               <a
                 href="mailto:info@flolabsrd.com"

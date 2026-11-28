@@ -22,7 +22,7 @@ export default function AIAndRoboticsPage() {
               {isMounted && (
                 <Image
                   src="/images/airobobotics.png"
-                  alt="AI- Robotics"
+                  alt="Humanoid robot surrounded by glowing digital circuitry"
                   className="rounded-lg"
                   fill
                   style={{ objectFit: "cover" }}
@@ -210,7 +210,7 @@ export default function AIAndRoboticsPage() {
                     <iframe
                       className="w-full h-56 md:h-72 rounded-lg"
                       src="https://www.youtube.com/embed/kYkgXkoEBzg"
-                      title="Agile Humanoid Robots"
+                      title="Xiaomi Automobile Super Factory video"
                       allowFullScreen></iframe>
                   </div>
 
@@ -221,7 +221,7 @@ export default function AIAndRoboticsPage() {
                     <iframe
                       className="w-full h-56 md:h-72 rounded-lg"
                       src="https://www.youtube.com/embed/JIq_AM4q534"
-                      title="Next-Gen AI Robotics"
+                      title="2023 Spring Festival Gala robotics video"
                       allowFullScreen></iframe>
                   </div>
 

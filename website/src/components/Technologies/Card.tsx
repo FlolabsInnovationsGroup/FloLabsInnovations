@@ -31,7 +31,7 @@ export default function TechnologyCard({
           <Suspense fallback={<div className="w-full h-full bg-gray-800" />}>
             <Image
               src={image || "/images/default-placeholder.png"}
-              alt={title}
+              alt=""
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover"
