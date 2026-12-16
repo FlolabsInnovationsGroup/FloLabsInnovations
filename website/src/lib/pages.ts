@@ -29,6 +29,15 @@ export const pages = {
     image: "/images/catdog.png",
     imageAlt: "Animal Vocalization",
   },
+  careers: {
+    path: "/careers",
+    title: "Careers: Internships at FloLabs Innovations",
+    heading: "Careers at FloLabs Innovations Group",
+    description:
+      "Open remote internships at FloLabs Innovations Group in go-to-market, marketing, SEO, quality assurance, finance and operations. Apply on the FloLabs hub.",
+    image: "/images/flolabssocial.png",
+    imageAlt: "FloLabs Innovations Group",
+  },
   caipo: {
     path: "/caipo",
     title: "CAIPO: Chief AI Productivity Officer",

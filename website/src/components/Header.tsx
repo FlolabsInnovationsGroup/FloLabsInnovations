@@ -48,11 +48,7 @@ export default function Header() {
             className="hover:text-blue-400 transition">
             Technologies
           </Link>
-          <Link
-            href="https://flolabs.international"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-blue-400 transition">
+          <Link href="/careers" className="hover:text-blue-400 transition">
             Internships
           </Link>
         </nav>
@@ -92,6 +88,12 @@ export default function Header() {
               className="text-2xl font-medium hover:text-blue-400 transition"
               onClick={() => setIsMenuOpen(false)}>
               Technologies
+            </Link>
+            <Link
+              href="/careers"
+              className="text-2xl font-medium hover:text-blue-400 transition"
+              onClick={() => setIsMenuOpen(false)}>
+              Internships
             </Link>
           </div>
         </div>

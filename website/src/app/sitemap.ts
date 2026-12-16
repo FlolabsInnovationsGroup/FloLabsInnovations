@@ -9,6 +9,7 @@ const routes: Array<{ path: string; lastModified: string }> = [
   { path: "/ai-travel", lastModified: "2026-09-26" },
   { path: "/animal-vocalization", lastModified: "2026-09-26" },
   { path: "/caipo", lastModified: "2026-09-26" },
+  { path: "/careers", lastModified: "2026-12-16" },
   { path: "/education", lastModified: "2026-09-26" },
   { path: "/healthcare", lastModified: "2026-09-26" },
   { path: "/moodchanger-pets", lastModified: "2026-09-26" },
