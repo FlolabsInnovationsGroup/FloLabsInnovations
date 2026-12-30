@@ -2,7 +2,7 @@
 
 Complete website whose Podcast page is the **V3 podcast redesign** (`podcast-v3.html`) .
 
-**Status: preview / staging build. `noindex,nofollow` on every page. Not a production release. No deployment URL is claimed.**
+**Status: production build for https://www.flolabsinnovations.com, deployed by Vercel from `main` (Root Directory `website`). Pages are indexable and load Google Tag Manager and GA4.**
 
 ## Pages
 
