@@ -1,4 +1,4 @@
-# FloLabs website, Version B (V3)
+# FloLabs website, Version B (V3):
 
 Complete website whose Podcast page is the **V3 podcast redesign** (`podcast-v3.html`).
 
