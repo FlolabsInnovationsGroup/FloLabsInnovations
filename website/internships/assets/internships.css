@@ -2109,6 +2109,7 @@ html { scroll-padding-top: 96px; }
 .int-legal-doc ul { margin: 0 0 16px; padding-left: 1.25em; list-style: disc outside; }
 .int-legal-doc li { margin: 0 0 8px; padding-left: 4px; }
 .int-legal-doc strong { font-weight: 600; }
+.int-legal-doc a { text-decoration: underline; text-underline-offset: 3px; }
 .int-legal-address { font-style: normal; margin: 0 0 16px; }
 .int-legal-table { margin: 0 0 20px; border: 1px solid var(--color-text-muted); border-radius: 12px; overflow-x: auto; }
 .int-legal-table:focus-visible { outline: 2px solid var(--color-focus, var(--color-text)); outline-offset: 2px; }
