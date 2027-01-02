@@ -20,6 +20,11 @@ html,body{margin:0}
   --lh-body: 26.1px;
   --radius-sm: 16px; --radius-md: 24px; --radius-full: 9999px;
   --ring: 0 0 0 1px rgba(33, 34, 38, 0.12);
+  --ring-hover: 0 0 0 1px rgba(33, 34, 38, 0.32);
+  --color-focus: #121317;
+  --color-btn-hover: #2a2c33;
+  --color-accent-text: #1d4ed8;
+  color-scheme: light;
   --container-max: 1280px;
   --gutter: 16px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
@@ -33,8 +38,25 @@ html,body{margin:0}
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Dark appearance: the same tokens, driven by the one canonical <html data-theme="dark"> switch (see lib/v3/chrome-theme.ts). */
+html[data-theme="dark"] .v3 {
+  --color-bg: #121317;
+  --color-text: #f1f2f5;
+  --color-text-muted: #c1c3ca;
+  --color-on-dark: #121317;
+  --color-surface: #1c1d21;
+  --color-border: rgba(241, 242, 245, 0.16);
+  --color-hover: rgba(241, 242, 245, 0.08);
+  --ring: 0 0 0 1px rgba(241, 242, 245, 0.16);
+  --ring-hover: 0 0 0 1px rgba(241, 242, 245, 0.42);
+  --color-focus: #f1f2f5;
+  --color-btn-hover: #d9dbe1;
+  --color-accent-text: #93b4ff;
+  color-scheme: dark;
+}
 @media (min-width: 640px) { .v3 { --gutter: 24px; } }
-@media (min-width: 1024px) { .v3 { --gutter: 48px; } }
+@media (min-width: 1024px) { .v3 { --gutter: 32px; } }
 
 :where(.v3) *, :where(.v3) *::before, :where(.v3) *::after { box-sizing: border-box; }
 :where(.v3) :is(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; }
@@ -42,7 +64,7 @@ html,body{margin:0}
 :where(.v3) a { color: inherit; text-decoration: none; }
 :where(.v3) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :where(.v3) img { display: block; max-width: 100%; }
-.v3 :focus-visible { outline: 2px solid #121317; outline-offset: 2px; }
+.v3 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .v3-container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--gutter); }
 .v3-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .v3-skip { position: absolute; left: 16px; top: -64px; background: var(--color-text); color: var(--color-on-dark); padding: 12px 16px; border-radius: var(--radius-full); z-index: 100; }
@@ -1787,6 +1809,13 @@ html,body{margin:0}
   --glass-bg: rgba(255, 255, 255, 0.8); --glass-border: rgba(30, 70, 130, 0.28); --glass-shadow: 0 14px 36px rgba(0, 52, 155, 0.16);
 }
 
+/* Header brand: full name where it fits, compact below 480px (full name stays for assistive tech). */
+.flo-brand-short { display: none; }
+@media (max-width: 479px) {
+  .flo-brand-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .flo-brand-short { display: inline; }
+}
+
 /* DeepMind design system for the Dina navigation (drawer, submenus, desktop dropdowns).
    Scoped to .v3-dina. Loaded last so it beats the Tailwind utilities and the unscoped inline <style> in Header.tsx.
    Tokens: bg #F8F9FC, ink #121317, secondary #45474D, hairline rgba(33,34,38,.12),
@@ -1883,15 +1912,81 @@ html.flo-theme-switching .v3-dina *::after { transition: none !important; }
 
 /* 3. Header at the top of the page: transparent over the hero in light and dark. The solid glass bar appears only once the page scrolls (handled by the glass-nav class in Header.tsx). */
 
+/* Header fix: the bar is a solid, theme-aware surface (no see-through glass). Foreground colours already come from the same theme tokens,
+   so logo, links, Contact us button, theme toggle and menu icon always sit on the surface they were designed for. */
+.v3-dina { --hdr-solid: #ffffff; }
+.v3-dina.dark { --hdr-solid: #121317; }
+.v3-dina header.glass-nav, .v3-dina header.flo-hdr-top { background: var(--hdr-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* FloLabs shared grid. Single source of truth for page containers, horizontal gutters and vertical rhythm.
+   Included by every build (SPA Home/About, static podcast, internships, contact, privacy, header, footer).
+   Container: 1280px outer box, gutter 16 / 24 / 32px. Content box = 1216px at desktop. */
+:root {
+  --flo-container: 1280px;
+  --flo-gutter: 16px;
+  --flo-reading: 760px;
+  --flo-space-section: 64px;
+}
+@media (min-width: 640px)  { :root { --flo-gutter: 24px; } }
+@media (min-width: 1024px) { :root { --flo-gutter: 32px; --flo-space-section: 96px; } }
+
+/* Header and footer inner boxes */
+header.fixed > div.mx-auto,
+footer > div.mx-auto { max-width: var(--flo-container) !important; padding-inline: var(--flo-gutter) !important; }
+
+/* Tailwind width caps that act as page containers (SPA Home and About). Padding values already equal the gutter tokens. */
+.mx-auto.max-w-6xl.px-4, .mx-auto.max-w-7xl.px-4, .mx-auto.max-w-none.px-4,
+.mx-auto.w-full.max-w-6xl.flex, .mx-auto.w-full.max-w-6xl.px-4,
+[class*="max-w-[1240px]"].mx-auto, [class*="max-w-[1440px]"].mx-auto,
+.relative.z-10.mx-auto.flex.w-full, .relative.z-10.mx-auto.w-full,
+.about-in.mx-auto, section.mx-auto.w-full.max-w-none, div.mx-auto.grid.w-full.max-w-none,
+.ctd-wrap {
+  max-width: var(--flo-container) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--flo-gutter) !important;
+  box-sizing: border-box;
+}
+.learner-card { max-width: none !important; }
+.roots-acc-head { max-width: none !important; margin-inline: 0 !important; }
+
+/* Full-bleed bands keep their background edge to edge. Their inner text aligns to the shared container edge. */
+.about-bleed.relative.overflow-hidden {
+  padding-inline: max(var(--flo-gutter), calc((100vw - var(--flo-container)) / 2 + var(--flo-gutter))) !important;
+}
+.lemnos-matters-inner { max-width: var(--flo-container) !important; margin-inline: auto !important; padding-inline: var(--flo-gutter) !important; box-sizing: border-box; }
+.roots-acc-row, .roots-acc-head { max-width: none !important; margin-inline: 0 !important; }
+
+/* Inner wrappers that capped content at 1152px without their own padding: use the padded content width instead. */
+.mx-auto.w-full.max-w-6xl:not([class*="px-"]) { max-width: calc(var(--flo-container) - 2 * var(--flo-gutter)) !important; }
+div.flex.flex-col.justify-center.gap-4[class*="lg:px-16"] { padding-inline: var(--flo-gutter) !important; }
+
+/* Version A podcast page (globals.css tokens) uses the same container and gutters. */
+#app { --gutter: var(--flo-gutter); --container-max: calc(var(--flo-container) - 2 * var(--flo-gutter)); }
+
+/* Full-width tinted wrappers keep their background edge to edge and align the inner content to the container edge. */
+.roots-acc, .learner-wrap {
+  max-width: none !important; margin-inline: 0 !important;
+  padding-inline: max(var(--flo-gutter), calc((100vw - var(--flo-container)) / 2 + var(--flo-gutter))) !important;
+  box-sizing: border-box;
+}
+
+/* Global header: active navigation underline is black in light mode and white in dark mode, on every page.
+   The underline is the 2px span (bottom-1, h-[2px]) inside the header nav. Only the colour is set here: size, position and motion stay as designed.
+   Tied to html.dark (the single theme state), so it flips with the theme in the same frame and never shows the blue brand primary. */
+header span.absolute.bottom-1[class*="h-[2px]"] { background-color: #000000 !important; }
+html.dark header span.absolute.bottom-1[class*="h-[2px]"] { background-color: #ffffff !important; }
+header a:hover span.absolute.bottom-1[class*="h-[2px]"], header button:hover span.absolute.bottom-1[class*="h-[2px]"] { background-color: #000000 !important; }
+html.dark header a:hover span.absolute.bottom-1[class*="h-[2px]"], html.dark header button:hover span.absolute.bottom-1[class*="h-[2px]"] { background-color: #ffffff !important; }
+
 /* Integrated podcast pages only: the dark chrome tokens specified for the integration brief (the standalone files keep their previous inferred values). */
 .v3-dina.dark{--card:#1C1D21; --muted:#BFC1C7; --secondary:#BFC1C7; --nav-sec:#BFC1C7}
 
 .flo-header-spacer{height:72px}@media(min-width:640px){.flo-header-spacer{height:80px}}
 /* FloLabs internships pages. Reuses the approved DeepMind tokens and base rules of the podcast V3 page (app/podcast-v3/v3.css, section above "Stage": tokens, container, display type, category navigation).
    The build prepends that section, so there is exactly one token set. Everything here is scoped under .v3 (the main content). The shared header and footer are the Dina components in .v3-dina.
-   No gradients, no drop shadows (1px ring only), one radius family (16 / 24 / pill). The content stays in the neutral light appearance on purpose: only header, menus and footer follow the theme toggle. */
+   No gradients, no drop shadows (1px ring only), one radius family (16 / 24 / pill). Header, menus, footer and this content all follow the one theme on <html> (dark tokens live in v3.css). */
 html { scroll-padding-top: 96px; }
-.int-skip { position: absolute; left: 16px; top: -64px; z-index: 100; background: #121317; color: #fff; padding: 12px 16px; border-radius: 9999px; font: 500 16px/1 system-ui, sans-serif; }
+.int-skip { position: absolute; left: 16px; top: -64px; z-index: 100; background: var(--color-text, #121317); color: var(--color-on-dark, #fff); padding: 12px 16px; border-radius: 9999px; font: 500 16px/1 system-ui, sans-serif; }
 .int-skip:focus { top: 16px; }
 .v3.int { padding-bottom: 0; }
 .int-hero { padding-top: 32px; padding-bottom: 8px; }
@@ -1900,8 +1995,8 @@ html { scroll-padding-top: 96px; }
 .int-controls { display: grid; gap: 16px; padding-top: 16px; }
 .int-controls > * { min-width: 0; }
 .int-search { position: relative; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px; max-width: 640px; border-radius: var(--radius-full); background: var(--color-surface); box-shadow: var(--ring); color: var(--color-text-muted); transition: box-shadow .15s; }
-.int-search:hover { box-shadow: 0 0 0 1px rgba(33, 34, 38, .3); }
-.int-search:focus-within { outline: 2px solid #121317; outline-offset: 2px; }
+.int-search:hover { box-shadow: var(--ring-hover); }
+.int-search:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .int-search svg { flex: none; }
 .int-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--color-text); }
 .int-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
@@ -1916,7 +2011,7 @@ html { scroll-padding-top: 96px; }
 .int-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .int-item { display: flex; }
 .int-card { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; padding: 24px; background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--ring); transition: box-shadow .15s; }
-.int-card:hover { box-shadow: 0 0 0 1px rgba(33, 34, 38, .32); }
+.int-card:hover { box-shadow: var(--ring-hover); }
 .int-card:focus-visible { outline-offset: 3px; }
 .int-card-cat { font-size: var(--text-xs); line-height: 21px; color: var(--color-text-muted); }
 .int-card-title { font-size: 20px; line-height: 1.3; font-weight: 450; overflow-wrap: anywhere; }
@@ -1931,7 +2026,7 @@ html { scroll-padding-top: 96px; }
 .int-empty p { margin: 12px 0 24px; color: var(--color-text-muted); font-size: var(--text-base); line-height: var(--lh-body); }
 .int-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 24px; border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 500; line-height: 1.2; text-align: center; transition: background-color .15s, opacity .15s; }
 .int-btn-primary { background: var(--color-text); color: var(--color-on-dark); }
-.int-btn-primary:hover { background: #2a2c33; }
+.int-btn-primary:hover { background: var(--color-btn-hover); }
 .int-btn-primary:active { opacity: .85; }
 .int-btn-secondary { box-shadow: var(--ring); color: var(--color-text); }
 .int-btn-secondary:hover { background: var(--color-hover); }
@@ -2000,3 +2095,31 @@ html { scroll-padding-top: 96px; }
 .int-contact-steps span { color: var(--color-text-muted); font-size: var(--text-sm, .9rem); }
 .int-contact-form .int-crm-box { min-height: 640px; }
 @media (max-width: 900px) { .int-contact-grid { grid-template-columns: 1fr; gap: 32px; } .int-contact-side { position: static; } }
+
+/* Privacy Policy page. Uses the same tokens as the rest of the site (text, muted text, border, surface). */
+.int-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.int-legal { padding-top: 40px; padding-bottom: 96px; }
+.int-legal-doc { max-width: var(--flo-reading, 760px); margin: 0; color: var(--color-text); font-size: 17px; line-height: 1.65; overflow-wrap: anywhere; }
+.int-legal-head { margin-bottom: 24px; }
+.int-legal-head h1 { margin: 0 0 12px; }
+.int-legal-effective { margin: 0; color: var(--color-text-muted); }
+.int-legal-doc p { margin: 0 0 16px; }
+.int-legal-doc section { margin-top: 48px; }
+.int-legal-doc h2 { font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 16px; }
+.int-legal-doc ul { margin: 0 0 16px; padding-left: 1.25em; list-style: disc outside; }
+.int-legal-doc li { margin: 0 0 8px; padding-left: 4px; }
+.int-legal-doc strong { font-weight: 600; }
+.int-legal-address { font-style: normal; margin: 0 0 16px; }
+.int-legal-table { margin: 0 0 20px; border: 1px solid var(--color-text-muted); border-radius: 12px; overflow-x: auto; }
+.int-legal-table:focus-visible { outline: 2px solid var(--color-focus, var(--color-text)); outline-offset: 2px; }
+.int-legal-table table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; table-layout: fixed; }
+.int-legal-table th, .int-legal-table td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--color-border); }
+.int-legal-table th { font-weight: 600; border-bottom-color: var(--color-text-muted); }
+.int-legal-table tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 560px) {
+  .int-legal { padding-top: 24px; padding-bottom: 64px; }
+  .int-legal-doc { font-size: 16px; }
+  .int-legal-doc h2 { font-size: 22px; }
+  .int-legal-doc section { margin-top: 36px; }
+  .int-legal-table th, .int-legal-table td { padding: 10px 12px; }
+}

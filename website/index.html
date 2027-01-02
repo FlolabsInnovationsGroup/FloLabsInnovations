@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta name="google-site-verification" content="-5aKsyqC6AysvdJkbNaLxhviIHdSntZSqa_qi5PPMEE">
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NFQFM2CH');</script>
-<!-- Google Analytics GA4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YG33DE9GXQ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YG33DE9GXQ');</script>
-<script id="flo-thumbs">window.__FLO_THUMB_BASE="";// Local-first YouTube thumbnails. Every YouTube thumbnail URL (i.ytimg.com/vi/<id>/...) maps to a copy of the ORIGINAL thumbnail shipped with the site.
+<head><script id="flo-thumbs">window.__FLO_THUMB_BASE="";// Local-first YouTube thumbnails. Every YouTube thumbnail URL (i.ytimg.com/vi/<id>/...) maps to a copy of the ORIGINAL thumbnail shipped with the site.
 // Why: file previews and offline/strict-network contexts block the remote image host, which left empty dark video boxes. Local copies always load.
 // window.__FLO_THUMBS (single-file build: id -> data URI) or window.__FLO_THUMB_BASE (multi-file build: relative folder prefix) decide where the copy is.
 (function () {
@@ -117,11 +110,26 @@
 </script><script>document.documentElement.setAttribute("data-flo-version","B")</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>FloLabs Innovations Group</title>
-<meta name="description" content="Discover FloLabs' innovative research, technologies, and ventures in AI and robotics.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="FloLabs Innovations Group"><meta property="og:title" content="FloLabs Innovations Group"><meta property="og:description" content="Discover FloLabs' innovative research, technologies, and ventures in AI and robotics."><meta property="og:url" content="https://www.flolabsinnovations.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FloLabs Innovations Group","url":"https://www.flolabsinnovations.com/"}</script>
-
+<title>Flolabs innovation Group</title>
+<meta name="robots" content="noindex,nofollow">
+<script id="flo-routes">/* FloLabs central route config. ONE source of truth for every internal destination on the integrated sites.
+   It is injected before the Home/About SPA, the podcast page and the internships/contact/privacy pages, and every resolver reads from it.
+   Home and About are hash routes of one SPA (index.html). Projects and Internships-CTA targets are sections of Home. Podcast, Internships, Contact
+   and Privacy are separate static pages. Canonical Home hash form: "#/" + optional "#sectionId" (example: "#/#nahrdev-live"). No URL-encoded "#". */
+(function () {
+  if (window.FLO_ROUTES) return;
+  window.FLO_ROUTES = {
+    scrollOffset: 72,                                   // fixed-header height used by every in-page scroll
+    sections: { projects: "nahrdev-live", internships: "internships", home: "" }, // app id -> DOM id on Home
+    pages: { podcast: "podcast/index.html", internships: "internships/index.html", contact: "contact/index.html", privacy: "privacy-policy/index.html" },
+    homeHash: function (sectionId) { return "#/" + (sectionId ? "#" + sectionId : ""); },
+    aboutHash: function (sectionId) { return "#/about" + (sectionId ? "#" + sectionId : ""); },
+    sectionId: function (id) { return id in this.sections ? this.sections[id] : id; },
+    /* Route key of the current Home/About hash, used for the active header item (aria-current). */
+    activeKey: function (hash) { if (/^#\/about/.test(hash)) return "about"; if (/^#\/#nahrdev-live/.test(hash)) return "projects"; return "home"; }
+  };
+})();
+</script>
 <style id="flo-series-podcast">/* Podcast block of the "A FloLabs original series" band. Tokens follow deepmind-visual-design-spec.md: ring 1px rgba(33,34,38,.12), radius 24, pill buttons, whitespace as structure. */
 .ctdp { --ctdp-ink:#121317; --ctdp-muted:#45474d; --ctdp-line:rgba(33,34,38,.12); --ctdp-hover:rgba(18,19,23,.06); color:var(--ctdp-ink); min-width:0; }
 html.dark .ctdp { --ctdp-ink:#fff; --ctdp-muted:#b9c6dc; --ctdp-line:rgba(255,255,255,.16); --ctdp-hover:rgba(255,255,255,.08); }
@@ -166,7 +174,141 @@ html.dark .ctdp { --ctdp-ink:#fff; --ctdp-muted:#b9c6dc; --ctdp-line:rgba(255,25
 .ctd-stack .ctd-lead { max-width: 44rem; }
 .ctd-stack .ctd-mark-caption { margin-bottom: 2rem; }
 </style>
-<style id="flo-roots-link">.roots-card-link{display:flex;align-items:center;gap:.8rem;margin-top:.75rem;font-size:.92rem;font-weight:600;color:var(--text-body);cursor:pointer;text-align:start}.roots-card-link-text{text-decoration:underline;text-underline-offset:3px}.roots-card-link-photo{flex:none;width:92px;height:66px;object-fit:cover;object-position:center 35%;border-radius:8px}.roots-card-link:hover{opacity:.75}.roots-card-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}</style>
+<style id="flo-a11y-theme">/* FloLabs shared grid. Single source of truth for page containers, horizontal gutters and vertical rhythm.
+   Included by every build (SPA Home/About, static podcast, internships, contact, privacy, header, footer).
+   Container: 1280px outer box, gutter 16 / 24 / 32px. Content box = 1216px at desktop. */
+:root {
+  --flo-container: 1280px;
+  --flo-gutter: 16px;
+  --flo-reading: 760px;
+  --flo-space-section: 64px;
+}
+@media (min-width: 640px)  { :root { --flo-gutter: 24px; } }
+@media (min-width: 1024px) { :root { --flo-gutter: 32px; --flo-space-section: 96px; } }
+
+/* Header and footer inner boxes */
+header.fixed > div.mx-auto,
+footer > div.mx-auto { max-width: var(--flo-container) !important; padding-inline: var(--flo-gutter) !important; }
+
+/* Tailwind width caps that act as page containers (SPA Home and About). Padding values already equal the gutter tokens. */
+.mx-auto.max-w-6xl.px-4, .mx-auto.max-w-7xl.px-4, .mx-auto.max-w-none.px-4,
+.mx-auto.w-full.max-w-6xl.flex, .mx-auto.w-full.max-w-6xl.px-4,
+[class*="max-w-[1240px]"].mx-auto, [class*="max-w-[1440px]"].mx-auto,
+.relative.z-10.mx-auto.flex.w-full, .relative.z-10.mx-auto.w-full,
+.about-in.mx-auto, section.mx-auto.w-full.max-w-none, div.mx-auto.grid.w-full.max-w-none,
+.ctd-wrap {
+  max-width: var(--flo-container) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--flo-gutter) !important;
+  box-sizing: border-box;
+}
+.learner-card { max-width: none !important; }
+.roots-acc-head { max-width: none !important; margin-inline: 0 !important; }
+
+/* Full-bleed bands keep their background edge to edge. Their inner text aligns to the shared container edge. */
+.about-bleed.relative.overflow-hidden {
+  padding-inline: max(var(--flo-gutter), calc((100vw - var(--flo-container)) / 2 + var(--flo-gutter))) !important;
+}
+.lemnos-matters-inner { max-width: var(--flo-container) !important; margin-inline: auto !important; padding-inline: var(--flo-gutter) !important; box-sizing: border-box; }
+.roots-acc-row, .roots-acc-head { max-width: none !important; margin-inline: 0 !important; }
+
+/* Inner wrappers that capped content at 1152px without their own padding: use the padded content width instead. */
+.mx-auto.w-full.max-w-6xl:not([class*="px-"]) { max-width: calc(var(--flo-container) - 2 * var(--flo-gutter)) !important; }
+div.flex.flex-col.justify-center.gap-4[class*="lg:px-16"] { padding-inline: var(--flo-gutter) !important; }
+
+/* Version A podcast page (globals.css tokens) uses the same container and gutters. */
+#app { --gutter: var(--flo-gutter); --container-max: calc(var(--flo-container) - 2 * var(--flo-gutter)); }
+
+/* Full-width tinted wrappers keep their background edge to edge and align the inner content to the container edge. */
+.roots-acc, .learner-wrap {
+  max-width: none !important; margin-inline: 0 !important;
+  padding-inline: max(var(--flo-gutter), calc((100vw - var(--flo-container)) / 2 + var(--flo-gutter))) !important;
+  box-sizing: border-box;
+}
+
+/* Global header: active navigation underline is black in light mode and white in dark mode, on every page.
+   The underline is the 2px span (bottom-1, h-[2px]) inside the header nav. Only the colour is set here: size, position and motion stay as designed.
+   Tied to html.dark (the single theme state), so it flips with the theme in the same frame and never shows the blue brand primary. */
+header span.absolute.bottom-1[class*="h-[2px]"] { background-color: #000000 !important; }
+html.dark header span.absolute.bottom-1[class*="h-[2px]"] { background-color: #ffffff !important; }
+header a:hover span.absolute.bottom-1[class*="h-[2px]"], header button:hover span.absolute.bottom-1[class*="h-[2px]"] { background-color: #000000 !important; }
+html.dark header a:hover span.absolute.bottom-1[class*="h-[2px]"], html.dark header button:hover span.absolute.bottom-1[class*="h-[2px]"] { background-color: #ffffff !important; }
+
+/* About page fixes: logos, theme-correct approach section, readable photo section. Tokens follow html.dark (canonical theme). */
+/* "Inspire, empower": the mark sits on a darkened photo in both themes, so it is drawn white (was black, brightness-0). */
+#about-mission-heading ~ * img[src*="FloLabs International"], section[aria-labelledby="about-mission-heading"] img[src*="FloLabs International"] { filter: brightness(0) invert(1) !important; opacity: 1 !important; }
+/* "What we aim to deliver": the black PNG mark in the logo row vanishes on the dark page. Invert it in dark mode only. */
+html.dark section[aria-labelledby="about-what-we-aim-heading"] img[src*="Flolabs_logo Black"] { filter: invert(1) !important; }
+/* John's approach: light page in light mode, black band in dark mode. Cards follow. */
+html:not(.dark) #johns-approach-to-learning-and-leadership { background: #f8f9fc; color: #121317; }
+html:not(.dark) #philosophy-heading { color: #121317 !important; }
+html:not(.dark) .approach-card { background: #ffffff; box-shadow: 0 -10px 32px rgba(18, 19, 23, .12), 0 0 0 1px rgba(18, 19, 23, .12); }
+html.dark .approach-card { background: #1c1d21; color: #f1f2f5; box-shadow: 0 -16px 48px rgba(0, 0, 0, .5), 0 0 0 1px rgba(241, 242, 245, .14); }
+html.dark .approach-card h3 { color: #f1f2f5; }
+html.dark .approach-copy p { color: #c1c3ca; }
+html.dark .approach-watermark { color: rgba(241, 242, 245, .07); }
+html.dark .approach-num { color: #c1c3ca; }
+/* "Learning entrepreneurship by doing it": darker overlay so the white text passes 4.5:1 over the photo in both themes. */
+#learning-entrepreneurship-by-doing-it > div.absolute.inset-0 { background: linear-gradient(180deg, rgba(8, 10, 14, .82), rgba(8, 10, 14, .74)) !important; }
+#learning-entrepreneurship-by-doing-it h2, #learning-entrepreneurship-by-doing-it p { color: #fff !important; }
+#learning-entrepreneurship-by-doing-it a { color: #cfe0ff !important; text-decoration-color: rgba(207, 224, 255, .6) !important; }
+
+/* Accent text tokens (WCAG 2.2 AA): separate light and dark values. Brand colours in logos and photos are not touched. */
+:root { --flo-accent-text: #1d4ed8; --flo-accent-amber: #854d0e; --flo-muted-text: #45474d; }
+html.dark { --flo-accent-text: #8ab4ff; --flo-accent-amber: #fcd34d; --flo-muted-text: #c1c3ca; }
+.flo-eyebrow { color: var(--flo-accent-text); }
+/* Home photo bands (Long Live Learning, Get Recruited Today): the copy spans the full width, so the veil stays strong across it, not only on the left. */
+#learning > div.absolute.inset-0.z-0, #internships > div > div.absolute.inset-0.z-0 { background-image: linear-gradient(90deg, rgba(255,255,255,.93) 0%, rgba(255,255,255,.88) 60%, rgba(255,255,255,.82) 100%) !important; }
+html.dark #learning > div.absolute.inset-0.z-0, html.dark #internships > div > div.absolute.inset-0.z-0 { background-image: linear-gradient(90deg, rgba(7,9,14,.93) 0%, rgba(7,9,14,.88) 60%, rgba(7,9,14,.84) 100%) !important; }
+
+/* Proven Digital Verticals: only real links show the arrow, hover and focus. */
+.portfolio-section div.group > div.absolute.top-6.right-6 { display: none; }
+.portfolio-section a.group { cursor: pointer; display: block; }
+.portfolio-section a.group > div.absolute.top-6.right-6 { display: flex; }
+.portfolio-section a.group:focus-visible { outline: 3px solid var(--flo-accent-text); outline-offset: 4px; }
+
+/* Header brand: full name where it fits, compact below 480px (full name stays for assistive tech). */
+.flo-brand-short { display: none; }
+@media (max-width: 479px) {
+  .flo-brand-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .flo-brand-short { display: inline; }
+}
+/* Proven Digital Verticals: the section had an inline height of 1800px, which cut the last card (Space) on phones where the cards stack in one column. Let content set the height there. */
+@media (max-width: 639px) { .portfolio-section { height: auto !important; } }
+/* About roots accordion: tag and sub-label were 3.8:1 and 4.4:1 on the pale card. */
+.roots-acc-tag { color: var(--flo-accent-text) !important; }
+.roots-acc-sub { color: var(--flo-muted-text) !important; }
+
+/* Collapsed (mobile) menu on Home and Projects: same look as the Podcast/Internships menu. Light #F8F9FC sheet, plain-case dark text, grey pill on the current page, black Contact button. Dark theme mirrors the Podcast dark menu. */
+.flo-nav-sheet { --m-bg: #f8f9fc; --m-text: #121317; --m-line: rgba(18,19,23,.12); --m-pill: #e4e4e9; --m-hover: rgba(18,19,23,.06); --m-btn: #121317; --m-btn-text: #fff; background: var(--m-bg) !important; color: var(--m-text) !important; box-shadow: -18px 0 48px rgba(0,0,0,.18) !important; font-family: 'Outfit', var(--font-inter), system-ui, sans-serif; }
+html.dark .flo-nav-sheet { --m-bg: #121317; --m-text: #f1f2f5; --m-line: rgba(241,242,245,.14); --m-pill: #2a2b30; --m-hover: rgba(241,242,245,.08); --m-btn: #fff; --m-btn-text: #121317; }
+.flo-nav-sheet .border-b, .flo-nav-sheet .border-t { border-color: var(--m-line) !important; }
+.flo-nav-sheet p { color: var(--m-text) !important; font-weight: 400 !important; font-size: 15px !important; }
+.flo-nav-sheet nav a, .flo-nav-sheet nav button { color: var(--m-text) !important; text-transform: none !important; letter-spacing: normal !important; font-weight: 400 !important; font-size: 15px !important; border-radius: 16px !important; }
+.flo-nav-sheet nav a:hover, .flo-nav-sheet nav button:hover { background: var(--m-hover) !important; }
+.flo-nav-sheet nav a.bg-white\/10 { background: var(--m-pill) !important; }
+.flo-nav-sheet nav ul ul { border-color: var(--m-line) !important; }
+.flo-nav-sheet nav ul ul a { opacity: .8; }
+.flo-nav-sheet > div:first-child button { color: var(--m-text) !important; }
+.flo-nav-sheet > div:first-child button:hover { background: var(--m-hover) !important; }
+.flo-nav-sheet > div:last-child button { background: var(--m-btn) !important; color: var(--m-btn-text) !important; font-weight: 500 !important; }
+
+/* Header fix: solid theme-aware surface instead of 80-85% glass, so nothing shows through. Same hues as the original glass tokens, alpha 1. */
+:root{--flo-hdr-solid:#ffffff}
+html.dark{--flo-hdr-solid:#061626}
+header.glass-nav{background:var(--flo-hdr-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Home, dark mode, top of page: header is transparent over the blue hero, so foreground is plain white (not the muted slate) to stay above 4.5:1. */
+html.dark header.bg-transparent a, html.dark header.bg-transparent button { color: #ffffff !important; }
+html.dark header.bg-transparent [class*="border-"] { border-color: rgba(255,255,255,.55); }
+html.dark header.bg-transparent [class*="bg-primary"], html.dark header.bg-transparent [class*="bg-accent"] { background-color: #ffffff !important; }
+
+/* "Why John created FloLabs": heading stays in place, no sticky scroll movement */
+.why-pin{position:relative!important;top:auto!important}
+
+/* "A Life of Global Experience": light brand-blue veil, softer on the Earth side so the photo shows, strong behind the text. Keeps white text at 4.5:1 or more. */
+.flo-life-veil{background:linear-gradient(90deg,rgba(10,30,60,.7) 0%,rgba(10,30,60,.62) 55%,rgba(10,30,60,.56) 100%)}
+html.dark .flo-life-veil{background:linear-gradient(90deg,rgba(6,22,38,.76) 0%,rgba(6,22,38,.68) 55%,rgba(6,22,38,.6) 100%)}
+</style>
 <style id="flo-footer-match">/* Home and About footer use the same colours as the Podcast page footer. Colours only: size, spacing, fonts and layout are not touched.
    Dark (both versions): surface #121317, hairline rgba(255,255,255,.14), primary text #FFFFFF, secondary text #BFC1C7.
    Light, Website Version B only (its Podcast footer differs from Home): surface #F8F9FC, hairline rgba(33,34,38,.12), primary #121317, secondary #45474D.
@@ -248,7 +390,6 @@ html.dark .flo-nav-sheet .text-white\/90 { color: #fff; }
 .card--promo img { object-fit: cover; object-position: center; }
 .photo-deck.travel-deck > div:first-child > div:last-child > div:first-child:empty { display: none; }
 </style>
-<meta property="og:image" content="https://www.flolabsinnovations.com/flolabs-social.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FloLabs Innovations Group. Launching AI and robotics projects for the next generation"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.ico" sizes="48x48"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Google+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -5537,10 +5678,13 @@ paint(t);})();
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 </script>
+<link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico?v=3" sizes="any">
+<link rel="icon" href="./favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="icon" href="./favicon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFQFM2CH" height="0" width="0" title="Google Tag Manager" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="root"></div>
 
 <script>
@@ -20219,7 +20363,7 @@ paint(t);})();
             return;
           }
           const el = document.getElementById(id3);
-          if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
+          if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "auto" });
         });
       }
     };
@@ -20257,6 +20401,7 @@ paint(t);})();
   var FLO_PODCAST_HREF = "./podcast/index.html";
   var FLO_INTERNSHIPS_HREF = "./internships/index.html";
   var FLO_CONTACT_HREF = "./contact/index.html";
+  var FLO_PRIVACY_HREF = "./privacy-policy/index.html";
   var MEDIA_ITEMS = [];
   var ABOUT_ITEMS = [
     { label: "Founder's story", id: "a-founder-shaped-by-austin-alexandria-sofia-and-the-island-of-lemnos" },
@@ -20266,11 +20411,11 @@ paint(t);})();
     { label: "Questions and answers", id: "frequently-asked-questions" }
   ];
   var NAV_ITEMS = [
-    { label: "Home", id: "home", href: "#" },
-    { label: "About", id: "about", href: "/about" },
+    { label: "Home", id: "home", href: "#/" },
     { label: "Projects", id: "projects", href: "#projects" },
+    { label: "Internships", id: "internships", href: FLO_INTERNSHIPS_HREF },
     { label: "Media", id: "media", href: "#media" },
-    { label: "Internships", id: "internships", href: FLO_INTERNSHIPS_HREF }
+    { label: "About", id: "about", href: "/about" }
   ];
   var Header = ({ activeNav = "home", onNavClick }) => {
     const pathname = usePathname();
@@ -20290,11 +20435,11 @@ paint(t);})();
     const dialogRef = (0, import_react3.useRef)(null);
     const drawerId = (0, import_react3.useId)();
     (0, import_react3.useEffect)(() => {
-      const onScroll = () => setOverHero(window.scrollY < 40);
+      const onScroll = () => setOverHero(window.scrollY < 3);
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
       return () => window.removeEventListener("scroll", onScroll);
-    }, []);
+    }, [pathname]);
     (0, import_react3.useEffect)(() => {
       const close = (e) => {
         if (mediaRef.current && !mediaRef.current.contains(e.target)) setMediaOpen(false);
@@ -20326,11 +20471,11 @@ paint(t);})();
     }, []);
     const goTo = (id3) => {
       if (id3 === "home") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "auto" });
         return;
       }
       const el = document.getElementById(SCROLL_TARGETS[id3] || id3);
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "auto" });
     };
     const contact = () => {
       setMobileOpen(false);
@@ -20364,11 +20509,12 @@ paint(t);})();
         return;
       }
       onNavClick?.(id3);
+      { const _h = id3 === "home" ? "#/" : id3 === "projects" ? "#/#nahrdev-live" : null; if (_h && window.location.hash !== _h) window.history.pushState(null, "", _h); }
       goTo(id3);
     };
     const mediaActive = onMeetings || MEDIA_ITEMS.some((m2) => m2.id === activeNav);
     const homeLightHero = !isDark && (pathname === "/" || pathname === "");
-    const light = overHero && !homeLightHero;
+    const floHome = pathname === "/" || pathname === ""; const light = false;
     const txt = light ? "text-white" : "text-foreground";
     const dim = light ? "text-white/75 hover:text-white" : "text-muted hover:text-foreground";
     const activeTxt = light ? "text-white font-semibold" : "text-foreground font-semibold";
@@ -20377,7 +20523,7 @@ paint(t);})();
       "a",
       {
         className: `grid min-w-0 max-w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5 transition hover:opacity-90 sm:gap-3 [font-family:Outfit,var(--font-inter),sans-serif] ${txt}`,
-        href: "#",
+        href: "#/",
         onClick: (e) => handleNav(e, "home"),
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
@@ -20389,7 +20535,7 @@ paint(t);})();
               className: `h-9 w-9 shrink-0 sm:h-10 sm:w-10 object-contain ${light ? "" : "brightness-0 dark:brightness-100"}`
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: cls, children: "FloLabs Innovations Group" })
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: cls, children: [(0, import_jsx_runtime3.jsx)("span", { className: "flo-brand-full", children: "FloLabs Innovations Group" }), (0, import_jsx_runtime3.jsx)("span", { className: "flo-brand-short", "aria-hidden": "true", children: "FloLabs" })] })
         ]
       }
     );
@@ -20420,7 +20566,7 @@ paint(t);})();
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
       "header",
       {
-        className: `fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 border-b ${overHero && !mobileOpen ? "border-transparent bg-transparent" : "glass-nav border-border"}`,
+        className: `fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 border-b ${overHero && floHome && !mobileOpen ? "border-transparent bg-transparent" : "glass-nav border-border"}`,
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("style", { children: `
         html.flo-nav-lock, html.flo-nav-lock body { overflow: hidden; }
@@ -20649,7 +20795,6 @@ paint(t);})();
       { name: "Home", href: "/" },
       { name: "About Us", href: "/about" },
       { name: "Projects", href: "/#nahrdev-live" },
-      { name: "Blogs", href: "/" },
       { name: "Internships", href: FLO_INTERNSHIPS_HREF }
     ];
     const projectLinks = [
@@ -20673,6 +20818,7 @@ paint(t);})();
     const companyLinks = [
       { name: "Careers", href: FLO_INTERNSHIPS_HREF },
       { name: "Contact Us", href: FLO_CONTACT_HREF },
+      { name: "Privacy Policy", href: FLO_PRIVACY_HREF },
       { name: "Merch", href: "https://flolabsrd.notion.site/merch-background" }
     ];
     const handleLinkClick = (e, href) => {
@@ -20950,8 +21096,8 @@ paint(t);})();
   // src/components/RecruitBanners.tsx
   var import_react5 = __toESM(require_react(), 1);
   var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
-  var RECRUIT_BG = "./logos/bg1.jfif";
-  var LEARN_BG = "./logos/pasted-1791082411949-0.png";
+  var RECRUIT_BG = "./logos/recruit-bg.jpg";
+  var LEARN_BG = "./logos/learn-bg.jpg";
   var RecruitBanners = () => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("section", { id: "internships", className: "w-full", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative isolate overflow-hidden min-h-[460px] sm:min-h-[500px] flex items-center bg-[#d9dde3] dark:bg-[#15171b]", children: [
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { src: RECRUIT_BG, alt: "", "aria-hidden": "true", draggable: false, className: "absolute inset-0 z-0 h-full w-full object-cover object-[60%_50%]" }),
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "absolute inset-0 z-0 bg-gradient-to-r from-white/90 via-white/70 to-white/30 dark:from-[#07090E]/90 dark:via-[#07090E]/70 dark:to-[#07090E]/35 transition-colors duration-300" }),
@@ -20959,8 +21105,8 @@ paint(t);})();
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.08] text-[#0b0d12] dark:text-white font-['Google_Sans_Flex','Google_Sans',sans-serif]", children: "Get Recruited Today" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-6 max-w-none text-base sm:text-lg lg:text-xl leading-relaxed text-[#2f4052] dark:text-white/85", children: "Join the FloLabs family and grow through hands-on programs in AI and robotics. We look for curious builders who want real-world experience, mentorship, and momentum with flexibility for busy schedules, affordable pathways, future-facing opportunities, and expertise shared across teams, so learning stays practical and within reach." }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-9 flex flex-wrap items-center gap-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: "#apply", onClick: (e) => e.preventDefault(), className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-black text-white hover:opacity-85 dark:bg-white dark:text-black transition-opacity cursor-pointer", children: "Apply now" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: "#programs", onClick: (e) => e.preventDefault(), className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold border border-black/30 bg-black/5 text-[#0b0d12] hover:bg-black/10 dark:border-white/30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 transition-colors cursor-pointer", children: "See programs" })
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: FLO_INTERNSHIPS_HREF, className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-black text-white hover:opacity-85 dark:bg-white dark:text-black transition-opacity cursor-pointer", children: "Apply now" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: FLO_INTERNSHIPS_HREF, className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold border border-black/30 bg-black/5 text-[#0b0d12] hover:bg-black/10 dark:border-white/30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 transition-colors cursor-pointer", children: "See programs" })
       ] })
     ] })
   ] }) });
@@ -20971,7 +21117,7 @@ paint(t);})();
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.08] text-[#0b0d12] dark:text-white font-['Google_Sans_Flex','Google_Sans',sans-serif]", children: "Long Live Learning" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-6 max-w-none text-base sm:text-lg lg:text-xl leading-relaxed text-[#2f4052] dark:text-white/85", children: "Learn about the latest trends in technology. We are learning about the future of AI, robotics, education, and so much more. Every day is a great day to learn, and we want to keep learning and expanding." }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-4 max-w-none text-base sm:text-lg lg:text-xl leading-relaxed text-[#2f4052] dark:text-white/85", children: "FloLabs Innovations Group wants to prepare you for your own journey in your career. We help you learn in the ways that work for you so you can achieve your goals and reach the next level." }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-9 flex flex-wrap items-center gap-4", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: "#media", onClick: (e) => e.preventDefault(), className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-black text-white hover:opacity-85 dark:bg-white dark:text-black transition-opacity cursor-pointer", children: "Read the latest" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-9 flex flex-wrap items-center gap-4", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: FLO_PODCAST_HREF, className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-black text-white hover:opacity-85 dark:bg-white dark:text-black transition-opacity cursor-pointer", children: "Read the latest" }) })
     ] })
   ] });
 
@@ -21045,7 +21191,7 @@ paint(t);})();
       desc: "The official portal for FloLabs' Texas Advanced Robotics Research Lab (TARRL).",
       imgSrc: "./cards/05-tarrl.png",
       imgType: "is-product",
-      href: "https://www.flostudios.ai/",
+      href: "https://tarrl.org/",
       pattern: "pat-rings",
       accent: "#002868",
       accentRgb: [0, 40, 104],
@@ -21073,7 +21219,7 @@ paint(t);})();
       desc: "An AI-driven pet wellness platform combining wearables, environment data, and behavior insights.",
       imgSrc: "./cards/07-moodchanger-for-pets.png",
       imgType: "is-photo",
-      href: "https://www.flostudios.ai/",
+      href: "https://www.moodchanger.ai/",
       pattern: "pat-rings",
       accent: "#8B5A2B",
       accentRgb: [139, 90, 43],
@@ -21102,7 +21248,7 @@ paint(t);})();
       desc: "An experiential learning institute focused on innovation, education, and advanced technology development.",
       imgSrc: "./cards/09-hephaestus-international.png",
       imgType: "is-product",
-      href: "https://www.flostudios.ai/",
+      href: "https://hephaestus.international/",
       pattern: "pat-dots",
       accent: "#1269C7",
       accentRgb: [18, 105, 199],
@@ -21158,7 +21304,7 @@ paint(t);})();
       desc: "A remote-first, hands-on institute for legal, ethics, and AI venture projects with real-world execution.",
       imgSrc: "./cards/13-legal-ethics-ventures-institute.webp",
       imgType: "is-product",
-      href: "https://www.flostudios.ai/",
+      href: "https://www.legalethicsventuresinstitute.com/",
       pattern: "pat-dots",
       accent: "#F23D3D",
       accentRgb: [242, 61, 61],
@@ -21349,7 +21495,7 @@ paint(t);})();
           children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8", children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "text-center max-w-3xl mx-auto mb-16 relative", children: [
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-black text-6xl sm:text-8xl lg:text-9xl uppercase tracking-widest text-[#0f1115]/5 dark:text-white/5 select-none pointer-events-none [background-image:radial-gradient(circle,currentColor_1px,transparent_1.5px)] [background-size:14px_14px] bg-clip-text whitespace-nowrap", children: "VERTICALS" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "block font-bold text-xs sm:text-sm uppercase tracking-[0.2em] text-[#38bdf8] mb-3 relative z-10", children: "OUR FOCUS" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "block font-bold text-xs sm:text-sm uppercase tracking-[0.2em] flo-eyebrow mb-3 relative z-10", children: "OUR FOCUS" }),
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f1115] dark:text-white relative z-10", children: "Proven Digital Verticals" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-8 mb-16", children: [
@@ -21360,7 +21506,7 @@ paint(t);})();
                     transform: `translate3d(calc(120% * (1 - var(--stack-progress, 0))), calc(120% * (1 - var(--stack-progress, 0))), 0) rotate(calc(-8deg * (1 - var(--stack-progress, 0))))`,
                     zIndex: 4
                   },
-                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black cursor-pointer transition-[box-shadow,border-color] will-change-transform",
+                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black transition-[box-shadow,border-color] will-change-transform",
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                       "img",
@@ -21379,13 +21525,14 @@ paint(t);})();
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
-                "div",
+                "a",
                 {
+                  href: "https://www.flomadtravel.com/", target: "_blank", rel: "noopener noreferrer", "aria-label": "Travel, Flomad Travel (opens in a new tab)",
                   style: {
                     transform: `translate3d(calc(-120% * (1 - var(--stack-progress, 0))), calc(120% * (1 - var(--stack-progress, 0))), 0) rotate(calc(6deg * (1 - var(--stack-progress, 0))))`,
                     zIndex: 3
                   },
-                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black cursor-pointer sm:mt-14 transition-[box-shadow,border-color] will-change-transform",
+                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black flo-vcard sm:mt-14 transition-[box-shadow,border-color] will-change-transform",
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                       "img",
@@ -21410,7 +21557,7 @@ paint(t);})();
                     transform: `translate3d(calc(120% * (1 - var(--stack-progress, 0))), calc(-120% * (1 - var(--stack-progress, 0))), 0) rotate(calc(4deg * (1 - var(--stack-progress, 0))))`,
                     zIndex: 2
                   },
-                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black cursor-pointer transition-[box-shadow,border-color] will-change-transform",
+                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black transition-[box-shadow,border-color] will-change-transform",
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                       "img",
@@ -21435,7 +21582,7 @@ paint(t);})();
                     transform: `translate3d(calc(-120% * (1 - var(--stack-progress, 0))), calc(-120% * (1 - var(--stack-progress, 0))), 0) rotate(calc(-6deg * (1 - var(--stack-progress, 0))))`,
                     zIndex: 1
                   },
-                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black cursor-pointer sm:mt-14 transition-[box-shadow,border-color] will-change-transform",
+                  className: "group relative rounded-[32px] overflow-hidden aspect-[4.5/5] shadow-2xl bg-black sm:mt-14 transition-[box-shadow,border-color] will-change-transform",
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                       "img",
@@ -21464,7 +21611,7 @@ paint(t);})();
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "portfolio-marquee-outer w-full py-16 sm:py-24 bg-[#F8FAFD] dark:bg-[#07090e] overflow-hidden relative transition-colors duration-300", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full blur-[160px] pointer-events-none bg-[#1CA9E1]/15 dark:bg-[#38bdf8]/10" }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12 flex flex-col items-start text-left relative z-10", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "block font-bold text-xs uppercase tracking-[0.2em] text-[#38bdf8] mb-3", children: "Our Platforms" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "block font-bold text-xs uppercase tracking-[0.2em] flo-eyebrow mb-3", children: "Our Platforms" }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("h3", { className: "w-full text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight font-['Sora',sans-serif] text-[#0E2A38] dark:text-white mb-4", children: [
             "Websites &",
             " ",
@@ -21505,7 +21652,7 @@ paint(t);})();
                   }
                 ) }),
                 /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex-1 min-w-0 flex flex-col justify-center gap-2 pl-3 pr-4 pt-10 pb-4", children: [
-                  card.logo && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: card.href, target: "_blank", rel: "noopener noreferrer", onMouseDown: (e) => e.stopPropagation(), "aria-label": card.title, className: "block w-fit mb-1", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: card.logo, alt: card.title + " logo", draggable: false, className: "h-9 w-auto max-w-[72px] object-contain" }) }),
+                  card.logo && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: card.status === "Live" ? card.href : void 0, "aria-disabled": card.status === "Live" ? void 0 : "true", target: "_blank", rel: "noopener noreferrer", onMouseDown: (e) => e.stopPropagation(), "aria-label": card.title, className: "block w-fit mb-1", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: card.logo, alt: card.title + " logo", draggable: false, className: "h-9 w-auto max-w-[72px] object-contain" }) }),
                   /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
                     "span",
                     {
@@ -21565,27 +21712,16 @@ paint(t);})();
       title: "Animal Vocalization",
       subtitle: "Talking to your pets is about to become reality.",
       imageSrc: "./gifs/Animal_Vocalization.gif",
-      href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
-      buttons: [
-        {
-          label: "Learn more",
-          href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
-          variant: "primary"
-        }
-      ]
+      buttons: []
     },
     {
       id: "co-scientist-2",
       title: "CAIPO",
       subtitle: "Optimizing health and performance: personal and organizational growth.",
       imageSrc: "./gifs/Caipo.webp",
-      href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
+      href: "https://www.caipo.ai/",
       buttons: [
-        {
-          label: "Learn more",
-          href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
-          variant: "primary"
-        }
+        { label: "Learn more", href: "https://www.caipo.ai/", variant: "primary" }
       ]
     },
     {
@@ -21593,13 +21729,9 @@ paint(t);})();
       title: "MoodChanger for Pets",
       subtitle: "Redefining pet wellness for better care.",
       imageSrc: "./gifs/MoodChanger_for_Pets.webp",
-      href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
+      href: "https://www.moodchanger.ai/",
       buttons: [
-        {
-          label: "Learn more",
-          href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
-          variant: "primary"
-        }
+        { label: "Learn more", href: "https://www.moodchanger.ai/", variant: "primary" }
       ]
     },
     {
@@ -21607,13 +21739,9 @@ paint(t);})();
       title: "MoodChanger for People",
       subtitle: "Transforming your mood and health, one insight at a time.",
       imageSrc: "./gifs/MoodChanger.webp",
-      href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
+      href: "https://www.moodchanger.ai/",
       buttons: [
-        {
-          label: "Learn more",
-          href: "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
-          variant: "primary"
-        }
+        { label: "Learn more", href: "https://www.moodchanger.ai/", variant: "primary" }
       ]
     },
     {
@@ -21621,13 +21749,9 @@ paint(t);})();
       title: "AI and Robotics",
       subtitle: "We are on the cusp of a revolution.",
       imageSrc: "./gifs/Humanoid_Robots.webp",
-      href: "https://deepmind.google/science/",
+      href: "https://www.robocollective.ai/",
       buttons: [
-        {
-          label: "Learn more",
-          href: "https://deepmind.google/science/",
-          variant: "primary"
-        }
+        { label: "Learn more", href: "https://www.robocollective.ai/", variant: "primary" }
       ]
     },
     {
@@ -21635,14 +21759,7 @@ paint(t);})();
       title: "AI Space",
       subtitle: "Expanding the boundaries of innovation with AI solutions for space exploration",
       imageSrc: "./gifs/Space_Ventures_Institute.webp",
-      href: "https://deepmind.google/technologies/gemma/",
-      buttons: [
-        {
-          label: "Learn more",
-          href: "https://deepmind.google/technologies/gemma/",
-          variant: "primary"
-        }
-      ]
+      buttons: []
     }
   ];
   var PODCAST_EPISODES = [
@@ -21700,7 +21817,7 @@ paint(t);})();
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("section", { className: "w-full py-20 sm:py-32 bg-white dark:bg-[#07090e] text-[#0f1115] dark:text-white transition-colors duration-300", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12", children: [
         /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "text-center max-w-3xl mx-auto mb-16 relative", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-black text-6xl sm:text-8xl lg:text-9xl uppercase tracking-widest text-[#0f1115]/5 dark:text-white/5 select-none pointer-events-none [background-image:radial-gradient(circle,currentColor_1px,transparent_1.5px)] [background-size:14px_14px] bg-clip-text whitespace-nowrap", style: { textTransform: "capitalize" }, children: "TECHNOLOGIES" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "block font-bold text-xs sm:text-sm uppercase tracking-[0.2em] text-[#38bdf8] mb-3 relative z-10", children: "Our Projects" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "block font-bold text-xs sm:text-sm uppercase tracking-[0.2em] flo-eyebrow mb-3 relative z-10", children: "Our Projects" }),
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { className: "text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f1115] dark:text-white relative z-10", children: "Breakthrough Technologies" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:pb-20", children: PROMO_CARDS.map((card) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
@@ -21739,7 +21856,7 @@ paint(t);})();
                   {
                     className: "absolute inset-0",
                     style: {
-                      background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.7) 80%, rgba(0,0,0,0.92) 100%)"
+                      background: "linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.66) 28%, rgba(0,0,0,0.30) 58%, rgba(0,0,0,0.62) 100%)"
                     }
                   }
                 )
@@ -22276,12 +22393,13 @@ void main() {
                 /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
                   "a",
                   {
-                    href: "#nahrdev-live",
+                    href: "#/#nahrdev-live",
                     onClick: (e) => {
                       e.preventDefault();
                       onSelectNav("projects");
+                      if (window.location.hash !== "#/#nahrdev-live") window.history.pushState(null, "", "#/#nahrdev-live");
                       const el = document.getElementById("nahrdev-live");
-                      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
+                      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "auto" });
                     },
                     className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-[#122033] text-white hover:bg-black transition-colors cursor-pointer dark:bg-[#f6f8fc] dark:text-[#0d0f16] dark:hover:bg-white",
                     children: "View Projects"
@@ -22293,7 +22411,7 @@ void main() {
                     href: "#internships",
                     onClick: (e) => {
                       e.preventDefault();
-                      onSelectNav("internships");
+                      window.location.assign(FLO_INTERNSHIPS_HREF);
                     },
                     className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold border border-[#122033]/25 bg-white/50 text-[#122033] hover:bg-white transition-colors cursor-pointer dark:border-white/30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20",
                     children: "Join Internships"
@@ -36120,7 +36238,6 @@ void main() {
       focus: "Entrepreneurship as a Way of Life",
       tag: "Entrepreneurship & Experimentation",
       image: "./about/roots-austin.jpg",
-      link: { photo: "./about/austin-office.jpg", href: "https://www.internationalaccelerator.com/", text: "Visit our Austin office at International Accelerator" },
       body: "He grew up in Austin, Texas, in a family where entrepreneurship was part of daily life. His father died when John was young, and his mother operated restaurants and a travel agency. John and his siblings helped in the family businesses, giving him an early education in service, establishing a hard work ethic, responsibility, customer relationships and the realities of running a company."
     },
     {
@@ -36184,7 +36301,6 @@ void main() {
                 /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h3", { className: "roots-card-city", children: place.title }),
                 /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "roots-card-focus", children: place.focus }),
                 /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "roots-card-body", children: place.body }),
-                place.link ? /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "roots-card-link", role: "link", tabIndex: 0, "aria-label": place.link.text + " (opens in a new tab)", onClick: (e) => { e.stopPropagation(); window.open(place.link.href, "_blank", "noopener,noreferrer"); }, onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); window.open(place.link.href, "_blank", "noopener,noreferrer"); } }, children: [place.link.photo ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { className: "roots-card-link-photo", src: place.link.photo, alt: "Our team at the Austin office, International Accelerator", loading: "lazy" }) : null, /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "roots-card-link-text", children: [place.link.text, " \u2197"] })] }) : null,
                 /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "roots-card-status", "aria-hidden": "true", children: [
                   "Active / Expanded ",
                   /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "roots-card-status-x", children: "\u2715" })
@@ -36379,7 +36495,7 @@ void main() {
       };
     }, [still, count]);
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { ref: wrapRef, className: "my-8", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { ref: viewportRef, className: still ? void 0 : "card-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("ul", { ref: trackRef, className: still ? "grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-4" : "card-track", children: loop.map((card, i) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("li", { "data-clone": !still && i >= cards.length ? "" : void 0, "aria-hidden": !still && i >= cards.length ? true : void 0, className: `photo-card relative h-80 overflow-hidden rounded-[28px] bg-[#1a1b1e] shadow-lg ${still ? "" : "w-72 shrink-0"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { ref: viewportRef, tabIndex: still ? void 0 : 0, role: still ? void 0 : "region", "aria-label": still ? void 0 : "Scrolling cards", className: still ? void 0 : "card-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("ul", { ref: trackRef, className: still ? "grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-4" : "card-track", children: loop.map((card, i) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("li", { "data-clone": !still && i >= cards.length ? "" : void 0, "aria-hidden": !still && i >= cards.length ? true : void 0, className: `photo-card relative h-80 overflow-hidden rounded-[28px] bg-[#1a1b1e] shadow-lg ${still ? "" : "w-72 shrink-0"}`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: card.image, alt: "", className: "absolute inset-0 h-full w-full object-cover" }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: `absolute inset-0 ${veil}` }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "relative flex h-full flex-col justify-end p-6", children: [
@@ -36395,7 +36511,7 @@ void main() {
   }
   function BenefitRail({ items }) {
     const loop = [...items, ...items];
-    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "about-bleed benefit-viewport my-8 overflow-hidden bg-white py-8 text-[#122033] dark:bg-black dark:text-white", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("ul", { className: "benefit-track m-0 list-none p-0", children: loop.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { tabIndex: 0, role: "region", "aria-label": "Participant benefits", className: "about-bleed benefit-viewport my-8 overflow-hidden bg-white py-8 text-[#122033] dark:bg-black dark:text-white", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("ul", { className: "benefit-track m-0 list-none p-0", children: loop.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(
       "li",
       {
         "data-clone": index >= items.length ? "" : void 0,
@@ -36540,7 +36656,7 @@ void main() {
       const el = document.getElementById(decodeURIComponent(id3));
       if (!el) return;
       requestAnimationFrame(() => {
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "auto" });
       });
     }, []);
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("article", { className: "bg-background text-foreground", children: [
@@ -37733,7 +37849,7 @@ void main() {
       /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("section", { "aria-labelledby": "quick-facts-heading", className: "mx-auto w-full max-w-none px-4 py-16 sm:px-6 sm:py-24 lg:px-8", children: [
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { id: "quick-facts-heading", className: "font-['Outfit',sans-serif] text-4xl font-medium tracking-[-0.03em] text-foreground dark:text-[#E2E8F0] sm:text-6xl", children: "Quick facts about John Hazlewood" }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dl", { className: "mt-8 divide-y divide-border border-y border-border dark:divide-[#1E293B] dark:border-[#1E293B]", children: FACTS.map(([term, detail]) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "grid gap-2 py-4 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-8", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dt", { className: "text-xs font-semibold uppercase tracking-[0.12em] text-[#60A5FA]", children: term }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dt", { className: "text-xs font-semibold uppercase tracking-[0.12em] flo-eyebrow", children: term }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dd", { className: "dark:text-[#F1F5F9]", children: detail })
         ] }, term)) })
       ] }),
@@ -37747,29 +37863,30 @@ void main() {
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "divide-y divide-[#122033]/15 border-y border-[#122033]/15 dark:divide-white/15 dark:border-white/15", children: [
-          ["John with his mother and Brian Chesky the CEO and Founder of Airbnb", "October 2026", "Place", "#why-the-island-of-lemnos-matters", "./about/john-mother-brian-chesky.png"],
-          ["John and Admiral Inman with an autographed book by Hillary Clinton that I met and gave to him", "October 2026", "Place", "#why-the-island-of-lemnos-matters", "./about/john-admiral-inman.png"],
-          ["John and Hillary and her daughter Chelsea around the time she ran for president and lost to Donald Trump", "October 2026", "Place", "#why-the-island-of-lemnos-matters", "./about/john-hillary-chelsea.png"]
+          ["John with his mother and Brian Chesky the CEO and Founder of Airbnb", "", "", "#why-the-island-of-lemnos-matters", "./about/john-mother-brian-chesky.png"],
+          ["John and Admiral Inman with an autographed book by Hillary Clinton that I met and gave to him", "", "", "#why-the-island-of-lemnos-matters", "./about/john-admiral-inman.png"],
+          ["John and Hillary and her daughter Chelsea around the time she ran for president and lost to Donald Trump", "", "", "#why-the-island-of-lemnos-matters", "./about/john-hillary-chelsea.png"],
+          ["Visit our Austin office at International Accelerator", "Austin, Texas", "Place", "https://www.internationalaccelerator.com/", "./about/austin-office.jpg"]
         ].map(([title, date, topic, href, image], index) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("article", { className: "grid grid-cols-1 items-start gap-4 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,12rem)] sm:gap-6", children: [
           /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "min-w-0", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h3", { className: "text-xl font-medium leading-snug tracking-[-0.02em] sm:text-2xl", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href, className: "hover:underline", children: title }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("p", { className: "mt-3 text-sm text-[#5c6b7a] dark:text-white/70", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h3", { className: "text-xl font-medium leading-snug tracking-[-0.02em] sm:text-2xl", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {}), className: "hover:underline", children: title }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("p", { hidden: !date && !topic, className: "mt-3 text-sm text-[#5c6b7a] dark:text-white/70", children: [
               date,
               " ",
               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "mx-2", children: topic })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("a", { href, className: "mt-2 inline-flex min-h-11 items-center text-sm font-medium hover:underline", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("a", { href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {}), className: "mt-2 inline-flex min-h-11 items-center text-sm font-medium hover:underline", children: [
               "Learn more ",
               /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { "aria-hidden": "true", className: "ml-1", children: "\u203A" })
             ] })
           ] }),
-          image ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href, className: "block w-full max-w-[14rem] overflow-hidden rounded-2xl sm:w-auto sm:justify-self-end", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: image, alt: "", className: "aspect-[4/3] w-full object-cover" }) }) : null
+          image ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {}), "aria-hidden": "true", tabIndex: -1, className: "block w-full max-w-[14rem] overflow-hidden rounded-2xl sm:w-auto sm:justify-self-end", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: image, alt: "", className: "aspect-[4/3] w-full object-cover" }) }) : null
         ] }, `${title}-${index}`)) })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(Section, { id: "a-founder-shaped-by-austin-alexandria-sofia-and-the-island-of-lemnos", children: [
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "about-bleed relative -mt-16 overflow-hidden px-4 py-16 text-white sm:px-6 sm:-mt-24 lg:px-8 [&_h2]:!text-white [&_p]:!text-white/90", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: "./about/life-of-global-experience.png", alt: "", className: "absolute inset-0 h-full w-full object-cover" }),
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "absolute inset-0 bg-black/45 dark:bg-black/65" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: "./about/life-of-global-experience-bg.jpg", alt: "", className: "absolute inset-0 h-full w-full object-cover" }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "absolute inset-0 flo-life-veil", "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "relative", children: [
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { className: "mb-5 font-['Outfit',sans-serif] text-4xl font-medium tracking-[-0.03em] sm:text-5xl", children: "A Life of Global Experience" }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(P, { children: "John\u2019s career has crossed hospitality, international sports, travel, early internet technology, Y2K, the sharing economy, artificial intelligence and robotics. The industries have changed, but the pattern has remained consistent: identify an emerging shift, connect people who might never otherwise meet, create something practical and learn through the process of bringing it into the world." }),
@@ -38028,7 +38145,7 @@ void main() {
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "mt-4 text-lg text-[#122033]/90 dark:text-white/90", children: "Explore FloLabs, learn how the program works and discover the AI, robotics and research projects being built by our international teams." }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "mt-8 flex flex-wrap items-center gap-4", children: [
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: FLO_INTERNSHIPS_HREF, className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-[#122033] text-white hover:bg-black transition-colors cursor-pointer dark:bg-[#f6f8fc] dark:text-[#0d0f16] dark:hover:bg-white", children: "Apply to join FloLabs" }),
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: "https://www.flolabs.international/projects", className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold border border-[#122033]/25 bg-white/50 text-[#122033] hover:bg-white transition-colors cursor-pointer dark:border-white/30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20", children: "Explore projects" })
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: "#/#nahrdev-live", className: "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold border border-[#122033]/25 bg-white/50 text-[#122033] hover:bg-white transition-colors cursor-pointer dark:border-white/30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20", children: "Explore projects" })
         ] })
       ] }) })
     ] });
@@ -38615,13 +38732,15 @@ lucide-react/dist/esm/lucide-react.js:
 <script>
 /* INTEGRATION: the hash router only scrolls inside its own push(). Scroll to the in-page section of any hash route like #/#internships or #/about#some-id
    on first load (inbound link from the podcast page) and on every hash change (footer links, About submenu, Back/Forward). The target may render late, so retry. */
-(function(){var seq=0;function go(){var m=location.hash.match(/^#\/[^#]*#(.+)$/);if(!m)return;var id=decodeURIComponent(m[1]),t=0,me=++seq;(function tr(){if(me!==seq)return;var el=document.getElementById(id);if(el){window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-72});}else if(t++<50){setTimeout(tr,100);}})();}
-window.addEventListener("hashchange",function(){setTimeout(go,60);});
+(function(){var seq=0;function go(){var m=location.hash.match(/^#\/[^#]*#(.+)$/);if(!m)return;var id=decodeURIComponent(m[1]),t=0,me=++seq;(function tr(){if(me!==seq)return;var el=document.getElementById(id);if(el){window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-window.FLO_ROUTES.scrollOffset,behavior:"auto"});}else if(t++<50){requestAnimationFrame(tr);}})();}
+window.addEventListener("hashchange",function(){requestAnimationFrame(go);markActive();});
+function markActive(){var k=window.FLO_ROUTES.activeKey(location.hash),hs=document.querySelectorAll("header a,header button");for(var i=0;i<hs.length;i++){var e=hs[i],t=(e.textContent||"").trim().toLowerCase();if(t!=="home"&&t!=="about"&&t!=="projects")continue;if(t===k)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current");}}
+var _mq=0;new MutationObserver(function(){if(_mq)return;_mq=requestAnimationFrame(function(){_mq=0;markActive();});}).observe(document.documentElement,{childList:true,subtree:true});markActive();
 /* Root-relative hrefs like /about only work on a server root. Point them at the hash route so new-tab and copy-link work from file:// and sub-folders. */
 var HMAP={'#projects':'#/#nahrdev-live','#internships':'#/#internships'};
 function fix(){var as=document.querySelectorAll('a[href^="/"]:not([href^="//"]),a[href="#projects"],a[href="#internships"]');for(var i=0;i<as.length;i++){var h=as[i].getAttribute('href');as[i].setAttribute('href',HMAP[h]||('#'+h));}}
 new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});fix();
 if(document.readyState==="complete")go();else window.addEventListener("load",go);})();
 </script>
-</body>
+<script id="flo-scroll-focus">(function(){function f(){var q=document.querySelectorAll(".roots-card-body,.approach-copy");for(var i=0;i<q.length;i++){var e=q[i];if(e.scrollHeight>e.clientHeight+1){if(!e.hasAttribute("tabindex")){e.setAttribute("tabindex","0");e.setAttribute("role","region");e.setAttribute("aria-label","Scrollable text")}}else if(e.getAttribute("aria-label")==="Scrollable text"){e.removeAttribute("tabindex");e.removeAttribute("role");e.removeAttribute("aria-label")}}}new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true});addEventListener("resize",f);setInterval(f,1500)})()</script></body>
 </html>
