@@ -1,3 +1,2 @@
-# STAGING: keep the whole preview out of search engines until production is approved.
 User-agent: *
-Disallow: /
+Allow: /

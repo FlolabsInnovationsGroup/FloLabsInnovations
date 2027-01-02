@@ -1,9 +1,33 @@
 {
   "trailingSlash": true,
   "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/:page(ai-robotics|ai-travel|animal-vocalization|caipo|education|healthcare|moodchanger-people|moodchanger-pets|space|travel){/}?",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/internship{/}?",
+      "destination": "https://flolabs.international",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://www.flolabsrd.com/$1",
+      "permanent": true,
+      "has": [{ "type": "host", "value": "flomadlabs.com" }]
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://www.flolabsrd.com/$1",
+      "permanent": true,
+      "has": [{ "type": "host", "value": "www.flomadlabs.com" }]
+    }
+  ],
   "headers": [
     {
-      "source": "/(favicon\\.svg|favicon\\.ico|favicon-(32|48|192|512)\\.png|apple-touch-icon\\.png)",
+      "source": "/:icon(favicon\\.svg|favicon\\.ico|favicon-32\\.png|favicon-48\\.png|favicon-192\\.png|favicon-512\\.png|apple-touch-icon\\.png)",
       "headers": [
         {
           "key": "Cache-Control",
